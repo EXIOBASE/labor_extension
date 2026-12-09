@@ -38,7 +38,7 @@ not count them twice. Releases up to 3.12.0 carry the 12 skill and sex
 rows only (`EXIOBASE_3_12_0/raw/Extensions/labour/ixi/2019/unit.txt`,
 read 2026-11-10); the 14-row account reaches a release tree with the next
 build. This repo writes the handoff workbook
-`final_labor_SUTs_<version>.xlsx`; `desire_upload_prepper` reformats it
+`final_labor_SUTs_<version>.xlsx`; `scripts/publish_release.py` writes it
 into the release tree, deriving pxp from ixi through the MRSUT product
 mix.
 
@@ -174,7 +174,7 @@ four holdouts.
 
 **Direction.** Labour is industry-native, so the ixi account is projected
 from its own history and pxp is derived from it through the MRSUT product
-mix, the same route the observed years take in `desire_upload_prepper`.
+mix, the same route the observed years take in `scripts/publish_release.py`.
 Projecting pxp and deriving ixi would reverse the account's natural
 direction. The conversion conserves the total to 4.9e-12.
 

@@ -145,8 +145,8 @@ def main() -> None:
     # in 1000 p, 6 "Employment hours: ..." in M.hr, and "Vulnerable
     # employment: people" / "Vulnerable employment: hours"), writing the
     # per-year handoff workbook `config.FINAL_LABOR_FILENAME` into final_path.
-    # That workbook is what desire_upload_prepper reformats into
-    # EXIOBASE_<version>/raw/Extensions/labour/.
+    # scripts/publish_release.py writes that workbook onto the release
+    # tree as EXIOBASE_<version>/raw/Extensions/labour/.
     #
     # This stage was never wired into a driver: labor.py (the stale original)
     # referenced an undefined `final` and working_hour() itself raised NameError

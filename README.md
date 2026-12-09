@@ -10,6 +10,15 @@ The accuracy of social satellite data is crucial in assessing the social and eco
 
 `run_windows.py` runs the whole labour account from the repo root: download, workforce (stage 1, `workforce_salary/workforce.py`, which calls the salary split and the skill split), then hours (stage 2, `working_hours/average_working_hours.py`), ending with the handoff workbook `final_labor_SUTs_<version>.xlsx` in the final_table folder. `method.md` describes each step. The labour-risk account is built afterwards by `scripts/build_labour_risk.py`, and the 2026-2028 tail on the release tree by `scripts/nowcast_tail.py`. Paths come from `config.yaml` (override per machine in `config.local.yaml`).
 
+`scripts/publish_release.py` writes the handoff workbook onto a release tree as `raw/Extensions/labour/{ixi,pxp}/<year>/` (F.txt, F_Y.txt, unit.txt, file_parameters.json), after the core has written the tree's product mix inputs and `x.txt`. It replaces desire_upload_prepper's `exiobase_labour_extensions_reformat.py` (same method, same files) and takes every input as an argument:
+
+```
+<python> scripts/publish_release.py --axis e3 --release-root <tree> --workbook <final_table>/final_labor_SUTs_<version>.xlsx --output-dir <tree>/raw/Extensions/labour --overwrite
+<python> scripts/publish_release.py --axis rx2 --release-root <rx2 tree> --workbook <rx2 final_table>/final_labor_SUTs_<version>_rx2.xlsx --output-dir <rx2 tree>/raw/Extensions/labour --overwrite
+```
+
+`--years` picks years; without `--overwrite` it refuses to replace a year folder that already holds labour files. pxp is ixi times the industry-to-product mix of the year, with no share on a product whose released `x` is zero: from the MRSUT supply on e3, from the per-country supply tables on rx2. rx2 needs scipy; 06-SUT_balance's venv has everything both axes need, and with it the e3 output is byte-identical to the old script's.
+
 Environment variables the code reads:
 
 | Variable | Effect |

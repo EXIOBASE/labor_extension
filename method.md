@@ -26,7 +26,7 @@ run_windows.py [--axis e3|rx2]
        vulnerable_employment.region_shares
      -> final_table/final_labor_SUTs_<version>.xlsx (handoff workbook, one sheet per year)
 
-desire_upload_prepper (other repo)      workbook -> raw/Extensions/labour/{ixi,pxp}/<year>/
+scripts/publish_release.py             workbook -> raw/Extensions/labour/{ixi,pxp}/<year>/
 scripts/nowcast_tail.py                 2026-2028 on the release tree
 scripts/build_labour_risk.py            the separate labour_risk extension
 ```
@@ -294,10 +294,10 @@ x 163 columns exceed Excel's limit):
 
 The vulnerable rows are a subset of the six skill and sex rows and are
 named so that totals summing `Employment people.*` or `Employment hours.*`
-do not count them twice. `desire_upload_prepper`
-(`exiobase_labour_extensions_reformat.py`) writes the workbook into
-`raw/Extensions/labour/{ixi,pxp}/<year>/`, deriving pxp from ixi through
-the MRSUT product mix.
+do not count them twice. `scripts/publish_release.py` writes the
+workbook into `raw/Extensions/labour/{ixi,pxp}/<year>/`, deriving pxp
+from ixi through the MRSUT product mix (e3) or the per-country supply
+tables (rx2).
 
 ## After the build
 

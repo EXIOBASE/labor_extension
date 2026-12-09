@@ -5,6 +5,41 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### Added (publishing to the release tree, 2026-12-09)
+
+- **`scripts/publish_release.py` writes the handoff workbook onto the
+  release tree**, replacing desire_upload_prepper's
+  `exiobase_labour_extensions_reformat.py`, so the labour path no longer
+  needs that repo. Same method, same files: ixi is the workbook on the
+  release industry columns with the people rows renamed `Employment
+  people: ...`; pxp is ixi times the industry-to-product mix of the year
+  with no share on a product whose released `x` is zero (MRSUT supply on
+  e3, per-country supply tables on rx2); F_Y is zero; unit.txt is M.hr for
+  "hours" rows and 1000 p otherwise. Every input is an argument
+  (`--axis`, `--release-root`, `--workbook`, `--output-dir`, `--years`,
+  `--overwrite`); there are no environment defaults and no conf.py. The
+  layout comes from `io_utils.classification` instead of the legacy
+  meta.xlsx (identical labels and order on e3, checked), and the files are
+  written by `io_utils.extension_io.write_extension_folder`, which checks
+  the columns against the release layout and refuses to replace existing
+  files without `--overwrite`. Differences from the old script, none of
+  which changes a written number: the dead market-share branch and its
+  MarketShare file requirement are gone; the e3 pxp shortfall from
+  industries with no MRSUT supply is printed when above 1e-9 of the total
+  and refused above 1e-3 (as `scripts/nowcast_tail.py` does; no year of
+  3.12.0 release 2 drops more than 1e-9). Verified on 3.12.0 release 2,
+  1995-2025 (the years the reformat writes; 2026-2028 are the tail), run
+  with 06-SUT_balance's venv: rx2, all 31 years, ixi and pxp, every file
+  byte-identical to the release 2 rx2 tree; e3, every file byte-identical
+  to the old script rerun on the same inputs. The e3 tree itself differs
+  from both by at most 5.0e-12 relative: exio_incubator rewrites its
+  extensions with pymrio's `save` (`%.12g`), and every value of the new
+  output rounded to 12 significant digits equals the tree's; labels,
+  unit.txt and file_parameters.json are identical. With this repo's own
+  venv (numpy 1.26) e3 pxp differs from the old script by up to 2e-13
+  relative (matrix product summation order); ixi is identical. Tests:
+  `tests/test_publish_release.py`.
+
 ### Changed (countries ILO stops reporting, 2026-11-17)
 
 - **Carried countries follow their population instead of being held flat

@@ -13,9 +13,8 @@ describes (method chosen on holdouts there, 2026-09-18):
   io_utils.extension_nowcast --f-method level_trend --ixi independent`
   computes for the ixi side when the later years are not yet on the tree.
 - pxp is derived from the projected ixi through the MRSUT product mix of
-  the target year, the same route `desire_upload_prepper`'s
-  `exiobase_labour_extensions_reformat.py` takes for the observed years
-  (`converstion_from = 'i'`). `extension_nowcast` cannot do this: its CLI
+  the target year, the same route `scripts/publish_release.py` takes for
+  the observed years. `extension_nowcast` cannot do this: its CLI
   projects pxp and derives ixi, the reverse of this account's direction.
 - F_Y is carried flat (it is all zeros: employment is not booked against
   final demand). unit.txt is copied from the last observed year.
@@ -63,7 +62,7 @@ def check_stressor_labels(F: pd.DataFrame, F_Y: pd.DataFrame, unit_path: Path) -
 
     The tail carries the last observed year's labels forward (F through the
     projection, F_Y flat, unit.txt verbatim), so whatever that year has is
-    what 2026-2028 get. The reformat script writes the release labels
+    what 2026-2028 get. scripts/publish_release.py writes the release labels
     ('Employment people: ...', 'Employment hours: ...') to all three files;
     a year where F still carries the workbook's 'Employment: ...' rows while
     unit.txt has the release ones (the 2026-10-22 staging) would be
@@ -76,7 +75,7 @@ def check_stressor_labels(F: pd.DataFrame, F_Y: pd.DataFrame, unit_path: Path) -
                 f"{unit_path.parent}: {name} stressors differ from F "
                 f"(only in F {sorted(set(F.index) - set(index))[:3]}, "
                 f"only in {name} {sorted(set(index) - set(F.index))[:3]}); "
-                "rerun desire_upload_prepper/exiobase_labour_extensions_reformat.py first")
+                "rerun scripts/publish_release.py first")
     legacy = [s for s in F.index if str(s).startswith("Employment: ")]
     if legacy:
         raise RuntimeError(
@@ -89,7 +88,7 @@ def check_stressor_labels(F: pd.DataFrame, F_Y: pd.DataFrame, unit_path: Path) -
 def product_mix(release_root: Path, year: int) -> pd.DataFrame:
     """(region, industry) x (region, product) product mix from MRSUT supply.
 
-    Mirrors exiobase_labour_extensions_reformat.py: supply is products x
+    Mirrors scripts/publish_release.py mrsut_product_mix: supply is products x
     industries, make = supply.T, C = make / industry output.
     """
     supply = pd.read_csv(
@@ -184,9 +183,9 @@ def project_year(ixi_panel: list[pd.DataFrame], years: list[int], target: int,
     F_pxp.index.name = F_ixi.index.name
     # Industries with labour but no output in the MRSUT of the target year
     # have an all-zero product-mix row, so their labour does not reach pxp.
-    # The reformat script loses the same mass for the observed years (its
-    # check is one-sided and only catches a gain). Report it; refuse only
-    # if it is material.
+    # scripts/publish_release.py loses the same mass for the observed
+    # years and reports it the same way. Report it; refuse only if it is
+    # material.
     total = float(F_ixi.to_numpy(float).sum())
     lost = total - float(F_pxp.to_numpy(float).sum())
     if abs(lost) > 1e-9 * abs(total):

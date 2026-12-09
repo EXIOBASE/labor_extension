@@ -9,8 +9,8 @@ region, sex, activity group), the status tables in the labour data folder and
 the ILOSTAT labour-risk downloads in `<data>/risk/ilostat_2026-11-10`.
 
 Writes, per year, `<out>/ixi/<year>/` in the release labour extension's
-format (desire_upload_prepper exiobase_labour_extensions_reformat.py
-write_year): `F.txt` (stressor rows, (region, sector) columns in the release
+format (scripts/publish_release.py, the account's own publisher):
+`F.txt` (stressor rows, (region, sector) columns in the release
 order of the axis, io_utils.classification sector_layout), `F_Y.txt` (zero,
 the release final-demand columns), `unit.txt` and `file_parameters.json`
 (name "labour_risk"). Also `<out>/world_totals.csv` and
@@ -58,7 +58,8 @@ UNITS = {
     "Long working hours: attributable DALYs": "1000 DALY",
 }
 
-#: pymrio folder descriptor, as exiobase_labour_extensions_reformat.write_year.
+#: pymrio folder descriptor, as scripts/publish_release.py writes it
+#: (io_utils.extension_io.file_parameters).
 FILE_PARAMETERS = {
     "files": {
         "F": {"name": "F.txt", "nr_index_col": "1", "nr_header": "2"},
@@ -73,7 +74,7 @@ IO_AXIS = {"e3": "exiobase3", "rx2": "rx2"}
 
 def release_layout(axis: str, layout_from: Path | None = None):
     """(region, sector) and (region, category) columns of the release labour
-    F.txt and F_Y.txt: io_utils.classification, as the reformat uses, else
+    F.txt and F_Y.txt: io_utils.classification, as publish_release.py uses, else
     the header of a release labour year folder."""
     if layout_from is not None:
         F = pd.read_csv(layout_from / "F.txt", sep="	", header=[0, 1], index_col=0, nrows=0)

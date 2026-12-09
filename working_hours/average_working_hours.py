@@ -26,7 +26,8 @@ from vulnerable_employment import region_shares as vulnerable_region_shares
 #: Not named "Employment people: ..." / "Employment hours: ...": downstream
 #: totals sum every row matching those prefixes, and these rows are a subset
 #: of the six skill and sex rows, so they would be counted twice. The
-#: reformat's unit rule (a name containing "hours" is M.hr) still applies.
+#: unit rule of scripts/publish_release.py (a name containing "hours" is
+#: M.hr) still applies.
 VULNERABLE_PEOPLE = "Vulnerable employment: people"
 VULNERABLE_HOURS = "Vulnerable employment: hours"
 from isic3_to_isic4_vectorised import isic3_to_isic4
@@ -1572,7 +1573,7 @@ def working_hour(workforce,src_csv2,data_path,src_csv3,final_path=None):
         else:
             # 159 x 163 = 25,917 columns is over Excel's 16,384-column sheet
             # limit, so another axis writes each sheet long: (region, sector)
-            # rows, the 14 stressors as columns. desire_upload_prepper's
+            # rows, the 14 stressors as columns. scripts/publish_release.py
             # `--axis rx2` reads it back transposed.
             table_pivot.T.to_excel(writer, sheet_name=str(year))
     writer.close()
